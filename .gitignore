@@ -1,0 +1,14 @@
+# build artifacts
+store-assets/*.zip
+dist/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# editors
+.vscode/
+.idea/
+
+# node (if tooling is ever added)
+node_modules/

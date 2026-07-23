@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 380px; max-height: 560px; overflow-y: auto; background: #fafafa; color: #1a1a1a;
+    }
+    .hdr {
+      position: sticky; top: 0; background: #1e1e2e; color: #fff; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 2;
+    }
+    .hdr .t { font-size: 13px; font-weight: 700; }
+    .hdr button {
+      border: 0; background: #34344a; color: #fff; border-radius: 6px; font-size: 11.5px;
+      font-weight: 600; padding: 5px 9px; cursor: pointer;
+    }
+    .hdr button:hover { background: #45455e; }
+    .search { padding: 10px 12px 4px; position: sticky; top: 41px; background: #fafafa; z-index: 1; }
+    .search input {
+      width: 100%; border: 1px solid #d5d5dc; border-radius: 8px; padding: 7px 10px; font-size: 12.5px;
+      outline: none;
+    }
+    .search input:focus { border-color: #1e1e2e; }
+    .topics { padding: 6px 12px 2px; display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      font-size: 10.5px; font-weight: 600; background: #ececf2; color: #444; border: 0;
+      border-radius: 20px; padding: 3px 9px; cursor: pointer;
+    }
+    .chip.on { background: #1e1e2e; color: #fff; }
+    .list { padding: 8px 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card { background: #fff; border: 1px solid #e6e6ec; border-radius: 10px; padding: 9px 11px; }
+    .hl { font-size: 12px; line-height: 1.4; color: #1a1a1a; }
+    .q { font-size: 11px; color: #6a4de6; margin-top: 5px; line-height: 1.35; }
+    .src { margin-top: 6px; font-size: 10.5px; }
+    .src a { color: #888; text-decoration: none; }
+    .src a:hover { color: #1e1e2e; text-decoration: underline; }
+    .tp { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+    .tp span { font-size: 10px; background: #f4f0ff; color: #6a4de6; border-radius: 4px; padding: 2px 6px; }
+    .empty { padding: 30px 20px; text-align: center; color: #999; font-size: 12.5px; line-height: 1.5; }
+    .date { color: #bbb; font-size: 10px; float: right; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="t">Curiosity</div>
+    <button id="settings">Settings</button>
+  </div>
+  <div class="search"><input id="q" type="text" placeholder="Search highlights, questions, sources…" /></div>
+  <div class="topics" id="topics"></div>
+  <div class="list" id="list"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

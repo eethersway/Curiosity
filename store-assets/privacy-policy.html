@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Curiosity — Privacy Policy</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; color: #1a1a1a; line-height: 1.65; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  .updated { color: #888; font-size: 14px; margin-bottom: 32px; }
+  h2 { font-size: 19px; margin-top: 36px; }
+  code { background: #f1f1f4; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  .tldr { background: #f5f2ff; border-left: 3px solid #7c5cff; padding: 14px 18px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>✦ Curiosity — Privacy Policy</h1>
+<div class="updated">Effective date: July 23, 2026</div>
+
+<div class="tldr">
+<b>Summary:</b> Curiosity is local-first. Your API keys, saved highlights, and settings live on your own computer.
+The developer operates no servers and receives none of your data. The only network traffic Curiosity generates is
+(1) requests to the AI provider <i>you</i> configure, sent only when you ask a question or save a highlight, and
+(2) requests to Obsidian running on your own machine.
+</div>
+
+<h2>What Curiosity does</h2>
+<p>Curiosity is a Chrome extension that lets you highlight text (or select an image) on a web page, ask an AI model
+about it, and save the highlight and conversation as a note in your Obsidian vault.</p>
+
+<h2>Data Curiosity handles, and where it goes</h2>
+<p><b>Highlighted content.</b> When you press “Ask,” “Suggest,” or “Save,” the text or image you selected — together
+with the page title, page URL, and your questions — is sent directly from your browser to the AI provider you chose
+in settings (Anthropic, OpenAI, or a local Ollama server). This happens only on your explicit action, never
+automatically, and the data goes only to that provider under <em>their</em> privacy terms. If you use Ollama, this
+traffic never leaves your machine.</p>
+<p><b>API keys.</b> Your Anthropic/OpenAI/Obsidian keys are stored in Chrome’s local extension storage
+(<code>chrome.storage.local</code>) on your device. They are transmitted only to the corresponding service to
+authenticate your own requests. The developer never sees or receives them.</p>
+<p><b>Saved notes.</b> Highlights and conversations you save are written to your Obsidian vault through the Obsidian
+Local REST API plugin at <code>127.0.0.1</code> — that is, to files on your own computer. A small local cache of
+recent saves (for search and the “past highlights on this page” feature) is kept in Chrome’s local storage.</p>
+
+<h2>What Curiosity does NOT do</h2>
+<p>Curiosity does not collect analytics or telemetry; does not track your browsing history; does not read pages in
+the background (page content is accessed only when you actively select something); does not sell, share, or transfer
+data to anyone; does not use your data for advertising or creditworthiness purposes; and does not operate any
+developer-run servers.</p>
+
+<h2>Permissions explained</h2>
+<p>Curiosity requests access to all websites so its highlight button works on any page you read and so it can fetch
+an image you explicitly right-click to ask about. It uses <code>contextMenus</code> for the right-click “Ask about
+this image” item and <code>storage</code> for your settings and local save history. Host access to
+<code>api.anthropic.com</code>, <code>api.openai.com</code>, and <code>localhost</code> is used solely for the
+requests described above.</p>
+
+<h2>Data retention and deletion</h2>
+<p>Everything Curiosity stores is on your device or in your vault. Remove the extension to delete its Chrome storage
+(keys, settings, save cache). Notes in your Obsidian vault are ordinary Markdown files you control. The developer
+retains nothing, because the developer receives nothing.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the updated version will be posted at this URL with a new effective date.</p>
+
+<h2>Contact</h2>
+<p>Questions or concerns: <a href="mailto:jeanpaulfaraj@gmail.com">jeanpaulfaraj@gmail.com</a></p>
+</body>
+</html>

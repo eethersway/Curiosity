@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Curiosity — Settings</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 620px; margin: 0 auto; padding: 32px 20px 60px; color: #1a1a1a; background: #fafafa;
+    }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .sub { color: #777; font-size: 13px; margin-bottom: 24px; }
+    fieldset {
+      border: 1px solid #e2e2e8; border-radius: 10px; background: #fff;
+      padding: 16px 18px; margin-bottom: 18px;
+    }
+    legend { font-size: 13px; font-weight: 700; padding: 0 6px; color: #444; }
+    label { display: block; font-size: 12.5px; font-weight: 600; margin: 12px 0 4px; }
+    label:first-of-type { margin-top: 2px; }
+    input[type="text"], input[type="password"], select {
+      width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #d5d5dc; border-radius: 7px;
+    }
+    input:focus, select:focus { outline: none; border-color: #1e1e2e; }
+    .hint { font-size: 11.5px; color: #888; margin-top: 3px; line-height: 1.4; }
+    .hint a { color: #6a4de6; }
+    .check { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; }
+    .provider-block { display: none; }
+    .provider-block.active { display: block; }
+    .actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+    button {
+      border: 0; border-radius: 8px; font-size: 13px; font-weight: 600; padding: 9px 16px; cursor: pointer;
+    }
+    .primary { background: #1e1e2e; color: #fff; }
+    .primary:hover { background: #34344a; }
+    .ghost { background: #ececf2; color: #333; }
+    .ghost:hover { background: #e0e0ea; }
+    #status { font-size: 12.5px; }
+    #status.ok { color: #1a6b45; }
+    #status.err { color: #b3261e; }
+  </style>
+</head>
+<body>
+  <h1>Curiosity</h1>
+  <div class="sub">Highlight → ask → save to Obsidian with topics and backlinks.</div>
+
+  <fieldset>
+    <legend>LLM provider</legend>
+    <label for="provider">Active provider</label>
+    <select id="provider">
+      <option value="anthropic">Claude (Anthropic API)</option>
+      <option value="openai">OpenAI API</option>
+      <option value="ollama">Ollama (local)</option>
+    </select>
+
+    <div class="provider-block" data-provider="anthropic">
+      <label for="anthropicKey">Anthropic API key</label>
+      <input type="password" id="anthropicKey" placeholder="sk-ant-…" />
+      <label for="anthropicModel">Model</label>
+      <input type="text" id="anthropicModel" />
+    </div>
+
+    <div class="provider-block" data-provider="openai">
+      <label for="openaiKey">OpenAI API key</label>
+      <input type="password" id="openaiKey" placeholder="sk-…" />
+      <label for="openaiModel">Model</label>
+      <input type="text" id="openaiModel" />
+    </div>
+
+    <div class="provider-block" data-provider="ollama">
+      <label for="ollamaUrl">Ollama server URL</label>
+      <input type="text" id="ollamaUrl" placeholder="http://127.0.0.1:11434" />
+      <label for="ollamaModel">Model</label>
+      <input type="text" id="ollamaModel" placeholder="llama3.1" />
+      <div class="hint">
+        If requests are rejected, start Ollama with
+        <code>OLLAMA_ORIGINS=chrome-extension://*</code> so it accepts calls from this extension.
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Obsidian</legend>
+    <div class="hint" style="margin-bottom:6px">
+      Requires the community plugin <b>Local REST API</b> in Obsidian
+      (Settings → Community plugins → browse "Local REST API"). Enable its
+      <b>non-encrypted (HTTP) server</b> and copy the API key here.
+    </div>
+    <label for="obsidianUrl">Local REST API URL</label>
+    <input type="text" id="obsidianUrl" placeholder="http://127.0.0.1:27123" />
+    <label for="obsidianKey">API key</label>
+    <input type="password" id="obsidianKey" />
+    <label for="vaultFolder">Vault folder for highlights</label>
+    <input type="text" id="vaultFolder" placeholder="Highlights" />
+    <div class="check">
+      <input type="checkbox" id="createTopicStubs" />
+      <label for="createTopicStubs" style="margin:0;font-weight:400">
+        Create topic hub notes (real graph nodes for each <code>[[topic]]</code>)
+      </label>
+    </div>
+    <div class="actions" style="margin-top:14px">
+      <button class="ghost" id="test">Test Obsidian connection</button>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button class="primary" id="save">Save settings</button>
+    <span id="status"></span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
