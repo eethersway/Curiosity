@@ -12,3 +12,4 @@ Thumbs.db
 
 # node (if tooling is ever added)
 node_modules/
+_to_delete/
